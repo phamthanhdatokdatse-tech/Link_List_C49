@@ -1,177 +1,5 @@
-#include <stdio.h>
-#include <stdlib.h>
-typedef struct Node{
-	int data;
-	struct Node *next;
-} Node;
-Node* createNode(int data){
-	Node *newNode = (Node *)malloc(sizeof(Node));
-	if (newNode == NULL){
-		printf("Khoi tao node khong thanh cong!");
-		exit(1);
-	}
-	newNode->data = data;
-	newNode->next = NULL;
-	return newNode;
-}
-
-void insertAtHead(Node **head, int data){
-	Node *newNode = createNode(data);
-	newNode ->next = *head;
-	*head = newNode;
-}
-void printList(Node *head){
-	Node *temp = head;
-	while( temp != NULL){
-		printf("%d ->", temp->data);
-		temp = temp->next;
-	}
-	printf("NULL\n");
-}
-void freeList(Node **head){
-	while(*head != NULL){
-		Node *temp = *head;
-		*head= temp->next;
-		free(temp);
-	}
-}
-void deleteAtHead(Node **head){
-	if(*head == NULL){
-		return;
-	}
-	Node *temp = *head;
-	*head = temp->next;
-	free(temp);
-}
-void deleteAtTail(Node **head){
-	if(*head == NULL){
-		return;
-	}
-	Node *temp = *head;
-	if(temp->next == NULL){
-		free(*head);
-		*head = NULL;
-		return;
-	}
-	while(temp->next->next != NULL){
-		temp = temp->next;
-	}
-	free(temp->next);
-	temp->next = NULL;
-}
-void insertAtTail(Node **head, int data){
-    Node *newNode = createNode(data);
-	if(*head == NULL){
-		*head = newNode;
-		return;
-	}
-	Node *temp = *head;
-	while(temp->next != NULL){
-		temp = temp->next;
-	}
-	temp->next = newNode;
-}
-void insertAtPosition(Node **head, int data, int position){
-	if(position == 1){
-		insertAtHead(head, data);
-		return;
-	}
-
-	Node *temp = *head;
-	for(int i = 1; i < position - 1 && temp !=NULL; i++){
-    	temp = temp->next;
-	}
-	if(temp == NULL){
-    	printf("Vi tri %d khong hop le\n", position);
-    	return;
-	}
-	Node *newNode = createNode(data);
-	newNode->next = temp->next;
-	temp->next = newNode;
-}
-void deleteAtPosition(Node **head, int position){
-    if(position == 1){
-        deleteAtHead(head);
-        return;
-    }
-    Node *temp = *head;
-    for(int i = 1; i < position - 1 && temp != NULL; i++){
-        temp = temp->next;
-    }
-    if(temp == NULL){
-        printf("Vi tri %d khong hop le\n", position);
-        return;
-    }
-    Node *deleteNode = temp->next;
-    temp->next = deleteNode->next;
-    free(deleteNode);
-}
-void insertAfterKey(Node **head, int data, int key){
-    Node *temp = *head;
-    while(temp != NULL){
-        if(temp->data == key){
-        	Node *newNode = createNode(data);
-            newNode->next = temp->next;
-            temp->next = newNode;
-            temp = newNode;
-        }
-    temp = temp->next;
-    }
-}
-void insertBeforeKeys(Node **head, int data, int key) {
-    if(*head == NULL) return;
-    Node *temp = *head;
-    if((*head)->data == key){
-    	Node *newNode = createNode(data);
-    	newNode->next = *head;
-    	*head = newNode;
-	}
-	while(temp->next != NULL){
-		if(temp->next->data == key){
-			Node *newNode = createNode(data);
-			newNode->next = temp ->next;
-			temp->next = newNode;
-			temp = temp->next;
-		}
-		temp = temp->next;
-	}
-}
- void deleteAfterkey(Node **head, int key){
- 	if(*head == NULL) return;
-	Node *temp = *head;
-	while(temp != NULL && temp->next != NULL){
-		if(temp->data == key){
-			Node *de = temp->next;
-			temp->next = de->next;
-			if(de->data != key){
-					temp = temp->next;
-				free(de);
-			}
-			else{
-			
-			}
-			
-		}
-		
-	}
-}
-void deleteBeforeKeys(Node **head, int key) {
-    if (*head == NULL) return;
-    while ((*head)->next != NULL && (*head)->next->data == key) {
-        deleteAtHead(head);
-        if (*head == NULL) return;
-    }
-    Node *temp = *head;
-    while (temp->next != NULL && temp->next->next != NULL) {
-        if (temp->next->next->data == key) {
-            Node *de = temp->next;
-            temp->next = de->next;
-            free(de);
-        } else {
-            temp = temp->next;
-        }
-    }
-}
+#include "delete.cpp"
+#include "insert.cpp"
 int main() {
 	Node *header = NULL;
 	insertAtHead(&header, 1);
@@ -183,10 +11,16 @@ int main() {
 	printList(header);
 	deleteBeforeKeys(&header, 1);
 	printList(header);				// 1->NULL
-
 	insertAtHead(&header, 2);
 	printList(header);				// 1->NULL
 	deleteBeforeKeys(&header, 1);
 	printList(header);				// 1->NULL
 	freeList(&header);
 }
+//feat: Thêm tính năng mới (Feature).
+//fix: Sửa lỗi (Bug fix).
+//docs: Thay đổi tài liệu (Documentation).
+//refactor: Tái cấu trúc code (không thêm tính năng, không sửa lỗi).
+//style: Thay đổi định dạng (format, space, semi-colons...) mà không ảnh hưởng logic.
+//test: Thêm hoặc sửa các bài test.
+//chore: Các việc vặt, cập nhật build, package..
